@@ -27,30 +27,30 @@ html.fechado body>*:not(#login){display:none!important}html:not(.fechado) #login
 #logo{background:#fff;border-bottom:6px solid var(--ouro);padding:18px max(5vw,16px)}#logo img{display:block;width:clamp(170px,22vw,230px);height:auto}#logo .in{max-width:1240px;display:flex;justify-content:space-between;align-items:center;gap:16px}#logo nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 20px;color:#14202f}#sair{border-color:#14202f}#logo a{color:#14202f;font-weight:600;display:flex;align-items:center;min-height:44px;text-align:right}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:underline}textarea{font:inherit;color:inherit;width:100%;padding:10px 14px;border:2px solid var(--ink);background:var(--field);border-radius:0}select{font:inherit;color:inherit;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--ink);background:var(--field);border-radius:0}#topo h1+p{margin-top:14px;max-width:44ch;font-size:17px}
 form{background:var(--bg);color:var(--ink);padding:clamp(16px,2.4vw,28px);display:grid;gap:16px}
 label.t,legend{font-weight:600;display:block;margin-bottom:6px;padding:0}
-input[type=text]{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);background:var(--field);border-radius:0;font-size:17px}#cnae{font-size:20px;font-weight:600}
+input[type=text]{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);background:var(--field);border-radius:0;font-size:17px}
 .busca{position:relative}#lista{position:absolute;z-index:5;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:var(--field);border:2px solid var(--ink);border-top:0;max-height:330px;overflow:auto}
 #lista li{padding:10px 14px;cursor:pointer;display:grid;grid-template-columns:92px 1fr;gap:8px;line-height:1.3}#lista li[aria-selected=true],#lista li:hover{background:var(--p)}#lista b{font-variant-numeric:tabular-nums}
 #sel{display:grid;gap:6px}.at{display:grid;grid-template-columns:1fr 44px;background:var(--p)}.at button{border:0;background:none;text-align:left;min-height:44px;padding:8px 12px;line-height:1.3}.at button+button{text-align:center;font-size:22px;padding:0}.at.on{box-shadow:inset 0 0 0 2px var(--ink)}
 fieldset{border:0;padding:0;margin:0}.reg{display:flex;flex-wrap:wrap;gap:6px}.reg label,.chk label{display:flex;align-items:center;min-height:44px;cursor:pointer}
 .reg input{position:absolute;opacity:0}.reg span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--ink);font-weight:600}.reg input:checked+span{background:var(--ink);color:var(--bg)}.reg input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
 .chk{display:flex;flex-wrap:wrap;gap:0 22px}.chk input{width:22px;height:22px;margin:0 8px 0 0;accent-color:var(--g)}
-.duo{display:grid;grid-template-columns:3fr 2fr;gap:12px}.peq{font-size:14px;color:var(--mut)}
+.cj{display:grid;grid-template-columns:1fr auto;gap:8px}@media(max-width:480px){.cj{grid-template-columns:minmax(0,1fr)}}.cj input{font-size:20px;font-weight:600}.cj button{min-height:48px;padding:8px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}.peq{font-size:14px;color:var(--mut)}
 .acao{display:grid;grid-template-columns:1fr auto;gap:10px}.acao #salvar{grid-column:1/-1}.acao button{min-height:54px;padding:10px 20px;font-weight:800;border:2px solid var(--ink);background:none}#gerar{background:var(--ouro);border-color:var(--ouro);color:#14202f;font-size:19px}#gmsg{font-weight:600}#gmsg:empty{display:none}
-@media(max-width:860px){#topo .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#topo .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="logo"><div class="in"><img src="logo.png" width="900" height="545" alt="JP Consultoria Contábil"><nav><a href="#empresas" id="nemp">Empresas cadastradas</a><button id="sair" type="button" class="bt">Sair</button></nav></div></div>
 <header id="topo" class="band"><div class="in">
  <div><h1>Kit Reforma Tributária por atividade</h1>
- <p>Digite o CNAE da empresa, clique em Gerar informações e veja como ficam a CBS e o IBS, quais obrigações entregar em 2027 e o que fazer antes de cada prazo.</p></div>
+ <p>Digite o CNPJ da empresa, confira as atividades e clique em Gerar informações para ver como ficam a CBS e o IBS, quais obrigações entregar em 2027 e o que fazer antes de cada prazo.</p></div>
  <form id="f" autocomplete="off">
-  <div class="busca"><label class="t" for="cnae">CNAE ou atividade</label>
-   <input id="cnae" type="text" role="combobox" aria-expanded="false" aria-controls="lista" aria-autocomplete="list" placeholder="Ex.: 4711-3/02 ou padaria"><ul id="lista" role="listbox" hidden></ul></div>
-  <div><div id="sel"></div><p class="peq" id="dica" style="margin-top:6px"></p></div>
-  <details><summary>Preencher pelo cartão CNPJ</summary><label class="t" for="cart" style="margin-top:10px">Abra o cartão CNPJ, copie todo o texto e cole aqui</label><textarea id="cart" rows="3"></textarea><p class="peq" id="cmsg" role="status"></p></details>
+  <div><label class="t" for="cnpj">CNPJ da empresa</label><div class="cj"><input id="cnpj" type="text" autocapitalize="characters" placeholder="00.000.000/0000-00"><button id="buscar" type="button">Buscar</button></div><p class="peq" id="jmsg" role="status" style="margin-top:6px"></p></div>
+  <div><label class="t" for="emp">Nome da empresa</label><input id="emp" type="text"></div>
+  <div><p class="t" style="font-weight:600;margin-bottom:6px">Atividades (CNAE)</p><div id="sel"></div>
+   <div class="busca" style="margin-top:8px"><label class="t peq" for="cnae">Adicionar atividade por número ou nome</label><input id="cnae" type="text" role="combobox" aria-expanded="false" aria-controls="lista" aria-autocomplete="list" placeholder="Ex.: 4711-3/02 ou padaria"><ul id="lista" role="listbox" hidden></ul></div><p class="peq" id="dica" style="margin-top:6px"></p></div>
+  <details id="dcart"><summary>Colar o cartão CNPJ</summary><label class="t" for="cart" style="margin-top:10px">Use se a busca não funcionar: copie todo o texto do cartão e cole aqui</label><textarea id="cart" rows="3"></textarea><p class="peq" id="cmsg" role="status"></p></details>
   <fieldset><legend>Regime em 2027</legend><div class="reg" id="reg"></div></fieldset>
   <div><label class="t" for="mun">Município da empresa</label><select id="mun"></select></div>
   <div class="chk"><label><input type="checkbox" id="func" checked>Tem funcionário ou pró-labore</label><label><input type="checkbox" id="b2b">Vende para outras empresas</label></div>
-  <div class="duo"><div><label class="t" for="emp">Nome da empresa (sai no PDF)</label><input id="emp" type="text"></div><div><label class="t" for="cnpj">CNPJ</label><input id="cnpj" type="text"></div></div>
   <div class="acao"><button id="gerar" type="submit">Gerar informações</button><button id="limpar" type="button">Limpar</button><button id="salvar" type="button" hidden>Salvar empresa</button></div><p id="gmsg" role="status"></p>
  </form>
 </div></header>
@@ -145,7 +145,7 @@ const taxa=a=>{if(['sn','mei'].includes(st.reg))return{b:st.reg==='mei'?'Valor f
  return{b:num(a.ef.cbs)+'%',s:`de CBS a partir de 1º/03/2027, mais ${a.ef.ibs.toFixed(3).replace('.',',').replace(/0+$/,'')}% de IBS${a.trat.cond&&a.trat.red?', se a condição for atendida':''}`}};
 function pinta(){
  $('sel').innerHTML=st.ats.map((c,i)=>`<div class="at${c===st.foco?' on':''}"><button type="button" data-v="${c}" aria-pressed="${c===st.foco}"><b>${cod(c)}</b> ${esc(mapa[c]||'')}${st.ats.length>1&&!i?' (principal)':''}</button><button type="button" data-x="${c}" aria-label="Remover ${cod(c)}">×</button></div>`).join('');
- $('dica').textContent=!st.ats.length?'Digite um CNAE para começar.':st.ex?'Exemplo carregado. Digite outro CNAE para trocar.':'Digite outro CNAE para incluir atividades secundárias ou clique em Gerar informações.';
+ $('dica').textContent=!st.ats.length?'As atividades aparecem aqui depois da busca pelo CNPJ.':st.ex?'Exemplo carregado. Digite outro CNAE para trocar.':'Confira as atividades. O × remove as que a empresa não exerce.';
  document.querySelectorAll('[name=reg]').forEach(r=>r.checked=r.value===st.reg);$('mun').value=st.mun;$('func').checked=st.func;$('b2b').checked=st.b2b;
  if(!st.ats.length)st.ger=false;document.querySelector('main').hidden=!st.ger;if(!st.ger){salva();return}
  const D=dados(),a=D.ats.find(x=>x.cod===st.foco)||D.ats[0],x=taxa(a);
@@ -181,8 +181,8 @@ function lEmp(){const q=lim($('eq').value).trim(),d=q.replace(/\D/g,''),l=emps.f
 $('eq').addEventListener('input',lEmp);
 $('elist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ab){const x=emps.find(y=>y.id===b.dataset.ab);if(!x)return;let c={};try{c=JSON.parse(x.cmp||'{}')}catch(_){}st={...st,ats:[...(x.ats||[])],foco:(x.ats||[])[0]||'',emp:x.emp||'',cnpj:x.cnpj||'',reg:KIT.nome[x.reg]?x.reg:'lp',mun:KIT.MUN[x.mun]?x.mun:'paulista',func:!!x.func,b2b:!!x.b2b,cmp:c,id:x.id};$('emp').value=st.emp;$('cnpj').value=st.cnpj;$('cart').value=$('cmsg').textContent='';cKey='';gera()}
  else if(b.dataset.ex){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Excluir'}},5000);return}b.disabled=true;try{await banco.doc('empresas/'+b.dataset.ex).delete();if(st.id===b.dataset.ex)st.id='';$('emsg').textContent='Empresa excluída.'}catch(_){b.disabled=false;$('emsg').textContent='Não foi possível excluir. Tente de novo.'}}});
-$('salvar').addEventListener('click',async()=>{if(!st.emp.trim()||!st.ats.length){$('gmsg').textContent='Para salvar, informe o nome da empresa e pelo menos um CNAE.';return}const dg=st.cnpj.replace(/\D/g,''),ja=dg&&emps.find(x=>String(x.cnpj||'').replace(/\D/g,'')===dg);
- if(st.id&&!emps.some(x=>x.id===st.id))st.id='';const at=emps.find(x=>x.id===st.id);if(ja)st.id=ja.id;else if(at&&dg&&String(at.cnpj||'').replace(/\D/g,'')&&String(at.cnpj).replace(/\D/g,'')!==dg)st.id='';
+$('salvar').addEventListener('click',async()=>{if(!st.emp.trim()||!st.ats.length){$('gmsg').textContent='Para salvar, informe o nome da empresa e pelo menos um CNAE.';return}const dg=limpo(st.cnpj),ja=dg&&emps.find(x=>limpo(x.cnpj)===dg);
+ if(st.id&&!emps.some(x=>x.id===st.id))st.id='';const at=emps.find(x=>x.id===st.id);if(ja)st.id=ja.id;else if(at&&dg&&limpo(at.cnpj)&&limpo(at.cnpj)!==dg)st.id='';
  st.id=st.id||'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);$('salvar').disabled=true;$('gmsg').textContent='Salvando...';try{await banco.doc('empresas/'+st.id).set(cam());$('gmsg').textContent='Empresa salva no cadastro.';salva()}catch(_){$('gmsg').textContent='Não foi possível salvar. Tente de novo.'}$('salvar').disabled=false});
 (async()=>{try{banco=await window.claude?.use('db')}catch(e){}if(!banco){$('nemp').hidden=true;return}
  banco.collection('empresas').onSnapshot(s=>{emps=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.emp).localeCompare(String(b.emp),'pt-BR'));$('empresas').hidden=$('salvar').hidden=$('nemp').hidden=false;lEmp()},()=>{$('empresas').hidden=$('salvar').hidden=$('nemp').hidden=true})})();
@@ -212,11 +212,26 @@ function fecha(){$('lista').hidden=true;$('cnae').setAttribute('aria-expanded','
 function escolhe(c){if(st.ex){st.ats=[];st.ex=false}if(!st.ats.includes(c))st.ats.push(c);st.foco=c;$('cnae').value='';fecha();pinta()}
 $('cnae').addEventListener('input',abre);$('cnae').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(ops.length){ix=(ix+(e.key==='ArrowDown'?1:-1)+ops.length)%ops.length;marca()}}else if(e.key==='Enter'){e.preventDefault();if(ops[ix]&&!$('lista').hidden)escolhe(ops[ix][0])}else if(e.key==='Escape')fecha()});
 $('lista').addEventListener('mousedown',e=>e.preventDefault());$('lista').addEventListener('click',e=>{const l=e.target.closest('[data-c]');if(l)escolhe(l.dataset.c)});$('cnae').addEventListener('blur',()=>setTimeout(fecha,120));
+/* consulta do CNPJ (dados públicos da Receita Federal) */
+let nBusca=0;const limpo=v=>String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,''),masc=c=>c.length===14?`${c.slice(0,2)}.${c.slice(2,5)}.${c.slice(5,8)}/${c.slice(8,12)}-${c.slice(12)}`:c;
+function cnpjOk(c){if(!/^[0-9A-Z]{12}\d{2}$/.test(c)||/^(.)\1+$/.test(c))return false;const dv=t=>{let p=2,s=0;for(let i=t.length-1;i>=0;i--){s+=(t.charCodeAt(i)-48)*p;p=p===9?2:p+1}const r=s%11;return r<2?0:11-r};return dv(c.slice(0,12))===+c[12]&&dv(c.slice(0,13))===+c[13]}
+async function consulta(){const c=limpo($('cnpj').value),m=t=>$('jmsg').textContent=t;if(!cnpjOk(c)){m('CNPJ inválido. Confira os números.');$('cnpj').focus();return false}
+ const n=++nBusca;$('cnpj').value=st.cnpj=masc(c);m('Buscando os dados da empresa...');let d=null,nao=false;
+ for(const u of['https://brasilapi.com.br/api/cnpj/v1/','https://minhareceita.org/']){try{const q=await fetch(u+c,{signal:AbortSignal.timeout(12000)});if(q.ok){d=await q.json();break}if(q.status===404)nao=true}catch(e){}}
+ if(n!==nBusca)return false;
+ if(!d){m(nao?'CNPJ não encontrado na base pública. Empresa nova pode demorar a aparecer: cole o cartão CNPJ ou digite a atividade.':'A busca automática não respondeu. Cole o cartão CNPJ ou digite a atividade.');$('dcart').open=true;return false}
+ const pad=x=>String(x??'').replace(/\D/g,'').padStart(7,'0'),cs=[...new Set([d.cnae_fiscal,...(d.cnaes_secundarios||[]).map(x=>x.codigo)].map(pad))].filter(x=>mapa[x]);
+ const ja=emps.find(x=>limpo(x.cnpj)===c);let cm={};if(ja)try{cm=JSON.parse(ja.cmp||'{}')}catch(e){}
+ const mu=lim(d.municipio||''),reg=d.opcao_pelo_mei===true?'mei':d.opcao_pelo_simples===true?(st.reg==='hib'?'hib':'sn'):['mei','sn','hib'].includes(st.reg)?'lp':st.reg;
+ st={...st,ats:cs,foco:cs[0]||'',ger:false,ex:false,emp:d.razao_social||'',id:ja?ja.id:'',cmp:cm,reg:ja&&KIT.nome[ja.reg]?ja.reg:reg,mun:d.uf!=='PE'?'fora':mu==='paulista'||mu==='recife'?mu:'pe',...(ja?{func:!!ja.func,b2b:!!ja.b2b}:{})};cKey='';$('emp').value=st.emp;$('cart').value=$('cmsg').textContent=$('gmsg').textContent='';pinta();
+ const sit=d.descricao_situacao_cadastral||'';m([cs.length?`${cs.length} ${cs.length>1?'atividades encontradas':'atividade encontrada'}.`:'Nenhuma atividade encontrada. Digite o CNAE.',ja?'Empresa já cadastrada: carreguei o regime e os valores salvos.':d.opcao_pelo_mei===true?'Consta como MEI.':d.opcao_pelo_simples===true?'Consta como optante do Simples.':'Não consta como optante do Simples: escolha Presumido ou Real.',sit&&sit!=='ATIVA'?`Atenção: situação cadastral ${sit}.`:''].filter(Boolean).join(' '));return cs.length>0}
+$('buscar').addEventListener('click',consulta);
+$('cnpj').addEventListener('input',e=>{const c=limpo(e.target.value);if(c.length===14&&cnpjOk(c))consulta()});
 function gera(){const q=$('cnae').value.trim();if(q){const l=busca(q);if(l.length===1||(l.length&&l[0][0]===q.replace(/\D/g,'')))escolhe(l[0][0]);else{$('gmsg').textContent=l.length?'Escolha a atividade na lista e clique em Gerar informações.':'Não encontrei essa atividade. Confira o número do CNAE.';$('cnae').focus();if(l.length)abre();return}}
- if(!st.ats.length){$('gmsg').textContent='Informe o CNAE da empresa primeiro.';$('cnae').focus();return}
+ if(!st.ats.length){$('gmsg').textContent='Informe o CNPJ ou uma atividade primeiro.';$('cnpj').focus();return}
  $('gmsg').textContent='';st.ger=true;pinta();$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
-$('f').addEventListener('submit',e=>{e.preventDefault();gera()});
-$('limpar').addEventListener('click',()=>{st={...st,ats:[],foco:'',ger:false,emp:'',cnpj:'',id:'',cmp:{}};cKey='';for(const k of['cnae','emp','cnpj','cart','pq'])$(k).value='';$('cmsg').textContent=$('gmsg').textContent=$('msg').textContent='';fecha();pinta();$('cnae').focus()});
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(!st.ats.length&&!$('cnae').value.trim()&&$('cnpj').value.trim()&&!await consulta())return;gera()});
+$('limpar').addEventListener('click',()=>{st={...st,ats:[],foco:'',ger:false,emp:'',cnpj:'',id:'',cmp:{}};cKey='';for(const k of['cnae','emp','cnpj','cart','pq'])$(k).value='';$('cmsg').textContent=$('gmsg').textContent=$('msg').textContent='';$('jmsg').textContent='';nBusca++;fecha();pinta();$('cnpj').focus()});
 $('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){st.ats=st.ats.filter(c=>c!==b.dataset.x);st.ex=false;if(st.foco===b.dataset.x)st.foco=st.ats[0]}else st.foco=b.dataset.v;pinta();if(!st.ats.length)$('cnae').focus()});
 $('mun').addEventListener('change',e=>{st.mun=e.target.value;pinta()});$('reg').addEventListener('change',e=>{st.reg=e.target.value;pinta()});for(const k of['func','b2b'])$(k).addEventListener('change',e=>{st[k]=e.target.checked;pinta()});for(const k of['emp','cnpj'])$(k).addEventListener('input',e=>{st[k]=e.target.value;salva()});
 

@@ -29,12 +29,12 @@ onAuthStateChanged(auth, async u => {
 $('lform').addEventListener('submit', async e => {
   e.preventDefault(); $('lent').disabled = true; diz('Entrando...');
   try { await setPersistence(auth, browserSessionPersistence); await signInWithEmailAndPassword(auth, $('lemail').value.trim(), $('lsenha').value); }
-  catch (x) { diz(x.code === 'auth/too-many-requests' ? 'Muitas tentativas. Aguarde alguns minutos.' : x.code === 'auth/network-request-failed' ? 'Sem conexão com a internet.' : 'E-mail ou senha incorretos.'); }
+  catch (x) { diz(x.code === 'auth/too-many-requests' ? 'Muitas tentativas. Aguarde alguns minutos.' : x.code === 'auth/network-request-failed' ? 'Sem conexão com a internet.' : /invalid-credential|wrong-password|user-not-found|invalid-email/.test(x.code) ? 'E-mail ou senha incorretos.' : 'O login não respondeu (' + (x.code || 'erro') + '). Avise quem cuida do sistema.'); }
   $('lsenha').value = ''; $('lent').disabled = false;
 });
 $('lesq').addEventListener('click', async () => {
   const m = $('lemail').value.trim(); if (!m) { diz('Digite o seu e-mail e clique de novo em Esqueci a senha.'); $('lemail').focus(); return; }
-  try { await sendPasswordResetEmail(auth, m); } catch (e) {}
+  try { await sendPasswordResetEmail(auth, m); } catch (e) { if (!/user-not-found/.test(e.code)) { diz(e.code === 'auth/invalid-email' ? 'E-mail inválido.' : 'Não foi possível enviar o e-mail (' + (e.code || 'erro') + ').'); return; } }
   diz('Se este e-mail estiver cadastrado, você vai receber um link para criar outra senha.');
 });
 $('sair').addEventListener('click', () => signOut(auth));
